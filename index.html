@@ -32,6 +32,7 @@ const curriculum = [
 ]}
 ];
 let data=JSON.parse(localStorage.getItem("ga_v2")||"null")||{done:[],scores:[],work:[],placement:null,started:{},notes:{}};
+if(!localStorage.getItem("ga_v2")){try{let old=JSON.parse(localStorage.getItem("ga")||"null");if(old){data.done=old.done||[];data.scores=old.scores||[];data.work=old.work||[];if(old.fullPlacement)data.placement=old.fullPlacement;data.migratedFromLegacy=true;save()}}catch(e){}}
 function save(){localStorage.setItem("ga_v2",JSON.stringify(data))}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function show(p,arg){if(p==="home")home();if(p==="placement")placement();if(p==="courses")courses();if(p==="unit")unit(arg[0],arg[1]);if(p==="assignments")assignments();if(p==="grades")grades();if(p==="progress")progress()}
